@@ -1,0 +1,26 @@
+# Personal settings and anything that could hold a credential
+config.local.env
+.env
+*.token
+token
+stored_tokens
+*.key
+*.pem
+
+# Job output (contains usernames, node names and IP addresses)
+logs/*
+!logs/.gitkeep
+bench_output/
+slurm-*.out
+
+# Large downloads and caches
+containers/
+*.sif
+hf_cache/
+.cache/
+.apptainer/
+pydeps-ray*/
+
+__pycache__/
+*.pyc
+.DS_Store
