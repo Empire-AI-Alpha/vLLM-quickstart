@@ -70,18 +70,13 @@ ssh -L 8000:<host:port> <user>@<login node>
 | | Beta | Alpha (default) | Alpha, `GPU_TYPE=b200` |
 |---|---|---|---|
 | Partition | `beta` | `alpha` | `b200` |
-| GPUs per node | 4x B200 | 8x H100 or H200 | 8x B200 |
+| GPUs per node | 4x GB200 | 8x H100 or H200 | 8x B200 |
 | CPU type | aarch64 | x86_64 | x86_64 |
 | Between nodes | NVLink within a rack, else InfiniBand | InfiniBand | InfiniBand |
 | Default model | Qwen2.5-7B-Instruct | Qwen3-8B | Qwen3-8B |
 
 All use `--qos=standard`. On Alpha, the RTX PRO 6000 nodes in the `alpha`
 partition are excluded (`EXCLUDE_NODES`).
-
-**Tested so far:** serving with vLLM 0.35.0 on two Beta nodes, and the network
-test on two Beta nodes and two Alpha B200 nodes, using the scripts this package
-was made from. Serving on Alpha has not been tested yet. Run
-`./submit.sh nccl` there first.
 
 ## Change the model, size or time
 
@@ -110,24 +105,6 @@ number of nodes.
 
 **Large models** can take 30 minutes or more to start, so ask for more time with
 `-t`. Later starts are faster because compiled GPU kernels are kept in `.cache/`.
-
-## Test and benchmark
-
-```bash
-./submit.sh nccl                  # GPU network test, results in logs/nccl-test-<jobid>.out
-bash 05_benchmark.sh <jobid>      # latency and throughput of a running server
-```
-
-The network test should end each pass with `correctness: OK`. Bus bandwidth
-(`busbw_GBs`) at 1 GiB on two nodes, for comparison:
-
-| | Pass A (default) | Pass B (InfiniBand) |
-|---|---|---|
-| Beta, same rack | 724 GB/s | 290 GB/s |
-| Alpha B200 | 341 GB/s | 374 GB/s |
-
-The benchmark writes to `bench_output/<jobid>-<time>/`. Set the load with
-`BENCH_CONCURRENCY`, `BENCH_INPUT_LEN` and `BENCH_OUTPUT_LEN`.
 
 ## Troubleshooting
 

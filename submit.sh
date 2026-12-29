@@ -18,6 +18,7 @@ case "$WHAT" in
 esac
 
 CMD=(sbatch -p "$PARTITION" --qos="$QOS"
+     -N $NNODES
      --gpus-per-node="$GPUS_PER_NODE"
      --ntasks-per-node="$TASKS" --cpus-per-task=$((CPUS_PER_NODE / TASKS)))
 [[ -n "$ACCOUNT" ]] && CMD+=(-A "$ACCOUNT")
